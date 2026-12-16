@@ -1,6 +1,6 @@
 # Library Scout — LangSmith Traces and Analysis
 
-> **Submission status: INCOMPLETE.** The assignment specifically requires three public links for **(A) full review**, **(B) follow-up**, and **(C) inaccessible repository**. A is available. B/C traces were run but their **public share links and detailed trace evidence** still need to be added. Two other public traces are recorded below as supplementary evidence; they are not substitutes for B/C.
+> **Submission status: INCOMPLETE.** The assignment specifically requires three public links for **(A) full review**, **(B) follow-up**, and **(C) inaccessible repository**. A and B public share links are available. C was run but its **public share link and detailed trace evidence** are still missing. Two other public traces are recorded below as supplementary evidence; they are not a substitute for C.
 
 ## A. Full review — `langchain-ai/langgraph`
 **Public trace:** https://smith.langchain.com/public/4fa82865-d7b9-4efe-b1ea-4327b9700ea0/r/01a27f30-68dd-70b6-9469-77bc26ba40c0?start_time=2026-12-16T14%3A10%3A08.734075Z
@@ -15,7 +15,7 @@
 - **Observed behavior:** delivered a concise Adopt review with links; review listed security advisories but did not establish that all relevant affected packages were patched.
 
 ## B. Follow-up in the same conversation
-**Public trace: [SHARE FOLLOW-UP TRACE AND INSERT LINK]**
+**Public trace:** https://smith.langchain.com/public/4241d82a-629b-4df9-b2e8-2e9ce3ce25bf/r/01a27f36-869d-75eb-8771-f16a8f5bcb64?start_time=2026-12-16T14%3A16%3A49.565461Z
 
 Test prompt: `For the library we just reviewed, what should a team verify before adopting it? Keep your answer under 100 words.`
 
@@ -55,7 +55,8 @@ Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
 
 ## Before submission
 - [ ] Verify that each required A/B/C link opens without signing in.
-- [ ] Add public links for B and C.
+- [x] Add public link for B.
+- [ ] Add public link for C.
 - [ ] Inspect exact slowest step, overall tokens and precise cost for A.
 - [ ] Confirm B initial LLM inputs and same-thread metadata.
 - [ ] Confirm C tool payload and whether LangSmith marked the tool span as an error.
