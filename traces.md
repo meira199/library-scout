@@ -9,6 +9,7 @@
 - **Observed request order from Colab:** `tavily_search` ×4, then `tavily_extract`, then `tavily_search` ×7. Note that the printed order alone does **not** prove which requests overlapped in wall-clock execution.
 - **Parallel calls:** Some parallel Tavily calls were visible in the LangSmith screen, but the exact grouping and timings must be verified by opening the trace spans. **[Verify]**
 - **Overall run duration:** 42.33 seconds (LangSmith view).
+- **First model call only (LangSmith tooltip):** 4.20 s; 1,564 input tokens + 207 output tokens = **1,771 tokens**; reported cost **USD 0.0003**. This is **not** the whole trace's total.
 - **Slowest step and its duration:** **[Read exact span in LangSmith and fill in]**
 - **Total run tokens:** **[Read exact total from LangSmith and fill in]**
 - **Total run cost:** The overview displayed less than USD 0.01; **[record the precise reported cost if available]**.
