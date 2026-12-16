@@ -10,9 +10,9 @@
 - **Parallel calls:** Some parallel Tavily calls were visible in the LangSmith screen, but the exact grouping and timings must be verified by opening the trace spans. **[Verify]**
 - **Overall run duration:** 42.33 seconds (LangSmith view).
 - **First model call only (LangSmith tooltip):** 4.20 s; 1,564 input tokens + 207 output tokens = **1,771 tokens**; reported cost **USD 0.0003**. This is **not** the whole trace's total.
-- **Slowest step and its duration:** **[Read exact span in LangSmith and fill in]**
-- **Total run tokens:** **[Read exact total from LangSmith and fill in]**
-- **Total run cost:** The overview displayed less than USD 0.01; **[record the precise reported cost if available]**.
+- **Slowest recorded child step:** `agent` node, **10.51 seconds** (from LangSmith API query; excludes the 42.33-second overall root trace).
+- **Total tokens across 5 LLM calls:** **176,520** (sum of LangSmith LLM run `total_tokens` fields).
+- **Total LLM cost:** **USD 0.009360750** (sum of the five model-run `total_cost` fields). The project overview rounded this to under USD 0.01.
 - **Observed behavior:** delivered a concise Adopt review with links; review listed security advisories but did not establish that all relevant affected packages were patched.
 
 ## B. Follow-up in the same conversation
@@ -58,7 +58,7 @@ Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
 - [ ] Verify that each required A/B/C link opens without signing in.
 - [x] Add public link for B.
 - [x] Add public link for C.
-- [ ] Inspect exact slowest step, overall tokens and precise cost for A.
+- [x] Record the longest child step, total LLM tokens and total LLM cost for A.
 - [ ] Confirm B initial LLM inputs and same-thread metadata.
 - [x] Confirm C tool status (successful tool span; 4.35 s).
 - [x] Record C's actual tool payload from the Output tab.
