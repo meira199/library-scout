@@ -1,6 +1,6 @@
 # Library Scout — LangSmith Traces and Analysis
 
-> **Submission status: INCOMPLETE.** The assignment specifically requires three public links for **(A) full review**, **(B) follow-up**, and **(C) inaccessible repository**. A and B public share links are available. C was run but its **public share link and detailed trace evidence** are still missing. Two other public traces are recorded below as supplementary evidence; they are not a substitute for C.
+> **Submission status: INCOMPLETE.** The assignment specifically requires three public links for **(A) full review**, **(B) follow-up**, and **(C) inaccessible repository**. All three required public share URLs for A, B and C have been collected. **Detailed trace inspection and some exact metrics remain incomplete.** Two additional public traces are included below as supplementary evidence.
 
 ## A. Full review — `langchain-ai/langgraph`
 **Public trace:** https://smith.langchain.com/public/4fa82865-d7b9-4efe-b1ea-4327b9700ea0/r/01a27f30-68dd-70b6-9469-77bc26ba40c0?start_time=2026-12-16T14%3A10%3A08.734075Z
@@ -24,7 +24,7 @@ Test prompt: `For the library we just reviewed, what should a team verify before
 - **Actual observed final answer:** discussed LangGraph adoption criteria without the user repeating its name.
 
 ## C. Nonexistent/inaccessible repository
-**Public trace: [SHARE INACCESSIBLE-REPO TRACE AND INSERT LINK]**
+**Public trace:** https://smith.langchain.com/public/b79846f2-ff6e-4441-be60-471a5be362fc/r/01a27f3d-cd3d-7087-b99b-6a1ceb63f617?start_time=2026-12-16T14%3A24%3A46.397804Z
 
 Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
 
@@ -49,14 +49,14 @@ Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
 
 **Conclusion:** The revised instructions improved tool coverage but **not** efficiency. Tool count increased 75% and wall-clock duration about 61%. A further code-enforced tool/search budget could be tested, but was **not implemented** in these results.
 
-## Supplementary public traces (not replacements for B/C)
+## Supplementary public traces
 - **Disallowed license — Werkzeug:** https://smith.langchain.com/public/9a5850b6-e4e7-4f8b-82ae-5ffddd5ddb4e/r/01a27f37-3a90-76aa-a74e-c3806dfea58a?start_time=2026-12-16T14%3A17%3A35.632356Z
 - **Name-only resolution — Pydantic:** https://smith.langchain.com/public/833c7154-d61d-4463-9cff-14b19c9ad7f5/r/01a27f3b-fd9a-71c1-9f48-88154eda8181?start_time=2026-12-16T14%3A22%3A47.706988Z
 
 ## Before submission
 - [ ] Verify that each required A/B/C link opens without signing in.
 - [x] Add public link for B.
-- [ ] Add public link for C.
+- [x] Add public link for C.
 - [ ] Inspect exact slowest step, overall tokens and precise cost for A.
 - [ ] Confirm B initial LLM inputs and same-thread metadata.
 - [ ] Confirm C tool payload and whether LangSmith marked the tool span as an error.
