@@ -1,0 +1,61 @@
+# Library Scout — LangSmith Traces and Analysis
+
+> **Submission status: INCOMPLETE.** The assignment specifically requires three public links for **(A) full review**, **(B) follow-up**, and **(C) inaccessible repository**. A is available. B/C traces were run but their **public share links and detailed trace evidence** still need to be added. Two other public traces are recorded below as supplementary evidence; they are not substitutes for B/C.
+
+## A. Full review — `langchain-ai/langgraph`
+**Public trace:** https://smith.langchain.com/public/4fa82865-d7b9-4efe-b1ea-4327b9700ea0/r/01a27f30-68dd-70b6-9469-77bc26ba40c0?start_time=2026-12-16T14%3A10%3A08.734075Z
+
+- **Tool calls and servers:** 12 calls, all from **Tavily**: 11 `tavily_search` and 1 `tavily_extract`; no DeepWiki tool was used.
+- **Observed request order from Colab:** `tavily_search` ×4, then `tavily_extract`, then `tavily_search` ×7. Note that the printed order alone does **not** prove which requests overlapped in wall-clock execution.
+- **Parallel calls:** Some parallel Tavily calls were visible in the LangSmith screen, but the exact grouping and timings must be verified by opening the trace spans. **[Verify]**
+- **Overall run duration:** 42.33 seconds (LangSmith view).
+- **Slowest step and its duration:** **[Read exact span in LangSmith and fill in]**
+- **Total run tokens:** **[Read exact total from LangSmith and fill in]**
+- **Total run cost:** The overview displayed less than USD 0.01; **[record the precise reported cost if available]**.
+- **Observed behavior:** delivered a concise Adopt review with links; review listed security advisories but did not establish that all relevant affected packages were patched.
+
+## B. Follow-up in the same conversation
+**Public trace: [SHARE FOLLOW-UP TRACE AND INSERT LINK]**
+
+Test prompt: `For the library we just reviewed, what should a team verify before adopting it? Keep your answer under 100 words.`
+
+- **What did the first model call receive?** The full conversation messages stored by the checkpointer for the initial LangGraph review (including prior tool/assistant exchanges), the new user follow-up, and the current system prompt. **[Check the first LLM run Inputs in the follow-up trace for the exact message array.]**
+- **How to demonstrate same conversation?** Compare the `thread_id` under each trace's metadata/configurable fields, and compare earlier messages in the first model call's input. The code deliberately reused `config` for this follow-up.
+- **Actual observed final answer:** discussed LangGraph adoption criteria without the user repeating its name.
+
+## C. Nonexistent/inaccessible repository
+**Public trace: [SHARE INACCESSIBLE-REPO TRACE AND INSERT LINK]**
+
+Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
+
+- **Tools observed from Colab:** `tavily_search`, followed by `tavily_extract`.
+- **What did the tool return?** **[Open tool span(s) in LangSmith and quote/summarize the actual returned payload.]**
+- **Was the step marked as an error?** **[Read the tool run's status in LangSmith. Do not infer error status from the final answer.]**
+- **What did the model do next?** It returned `Avoid` and explained that the GitHub URL appeared to return 404, so it could not verify existence, architecture, release history, security or license. It did not fabricate library metadata. Note that 404 could also be a private repository.
+
+## D. Improvement based on trace
+**Observed problem, not just final-answer content:** The first full-review trace contained **12 calls to Tavily and none to DeepWiki** despite both MCP servers being connected.
+
+**Change actually made:** Revised the system prompt to prefer DeepWiki for code architecture; Tavily for releases, license, security and news; and to avoid redundant repeated searches.
+
+**Measured after rerunning the same repository review:**
+
+| Metric | Before | After |
+|---|---:|---:|
+| Total tool calls | 12 | 21 |
+| DeepWiki calls | 0 | 1 |
+| Tavily calls | 12 | 20 |
+| Wall-clock duration | 42.33 s | 68.31 s |
+
+**Conclusion:** The revised instructions improved tool coverage but **not** efficiency. Tool count increased 75% and wall-clock duration about 61%. A further code-enforced tool/search budget could be tested, but was **not implemented** in these results.
+
+## Supplementary public traces (not replacements for B/C)
+- **Disallowed license — Werkzeug:** https://smith.langchain.com/public/9a5850b6-e4e7-4f8b-82ae-5ffddd5ddb4e/r/01a27f37-3a90-76aa-a74e-c3806dfea58a?start_time=2026-12-16T14%3A17%3A35.632356Z
+- **Name-only resolution — Pydantic:** https://smith.langchain.com/public/833c7154-d61d-4463-9cff-14b19c9ad7f5/r/01a27f3b-fd9a-71c1-9f48-88154eda8181?start_time=2026-12-16T14%3A22%3A47.706988Z
+
+## Before submission
+- [ ] Verify that each required A/B/C link opens without signing in.
+- [ ] Add public links for B and C.
+- [ ] Inspect exact slowest step, overall tokens and precise cost for A.
+- [ ] Confirm B initial LLM inputs and same-thread metadata.
+- [ ] Confirm C tool payload and whether LangSmith marked the tool span as an error.
