@@ -21,7 +21,7 @@
 Test prompt: `For the library we just reviewed, what should a team verify before adopting it? Keep your answer under 100 words.`
 
 - **What did the first model call receive?** In LangSmith > follow-up trace > first `ChatOpenAI` run > `Input`, the screenshot shows the system instructions, the original request to review `langchain-ai/langgraph`, and previous messages/tool-call content. The agent reused the checkpointer's message history and appended the new question asking what to verify before adoption. The first LLM call reports **59.42K total tokens** with a **99% cache hit rate** and ~**USD 0.0008** reported cost; these are metrics for that single LLM call, not the entire trace.
-- **How to demonstrate same conversation?** In LangSmith, select the root `LangGraph` run and open **Attributes > Metadata > `thread_id`** for both the initial review and its follow-up; the value should match because the Colab code reused the same `config`. The initial review's `thread_id` was `940c64de-6c68-4b8f-8641-4d6345fd0761`; the follow-up's full value should be compared in its own trace. The inherited initial user request and prior tool messages shown in the follow-up's first model-call input provide independent evidence that history was retained.
+- **How to demonstrate same conversation?** In LangSmith, select the root `LangGraph` run and open **Attributes > Metadata > `thread_id`** for both the initial review and its follow-up; the value should match because the Colab code reused the same `config`. The initial review's `thread_id` was `940c64de-6c68-4b8f-8641-4d6345fd0761`; the follow-up's root trace metadata was checked and is **the same exact ID**, `940c64de-6c68-4b8f-8641-4d6345fd0761`. This confirms both runs use the same LangGraph conversation thread. The inherited initial user request and prior tool messages shown in the follow-up's first model-call input provide independent evidence that history was retained.
 - **Actual observed final answer:** discussed LangGraph adoption criteria without the user repeating its name.
 
 ## C. Nonexistent/inaccessible repository
@@ -60,6 +60,6 @@ Test repository: `library-scout-nonexistent-2026/imaginary-python-library-xyz`
 - [x] Add public link for C.
 - [x] Record the longest child step, total LLM tokens and total LLM cost for A.
 - [x] Inspect B's initial LLM input and document stored conversation history.
-- [ ] Visually confirm B root trace metadata `thread_id` matches A.
+- [x] Verify B root trace metadata `thread_id` exactly matches A: `940c64de-6c68-4b8f-8641-4d6345fd0761`.
 - [x] Confirm C tool status (successful tool span; 4.35 s).
 - [x] Record C's actual tool payload from the Output tab.
